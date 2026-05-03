@@ -1,0 +1,203 @@
+@use '@angular/material' as mat;
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+$premium-theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    primary: mat.$rose-palette,
+    tertiary: mat.$orange-palette
+  ),
+  typography: (
+    brand-family: 'Playfair Display',
+    plain-family: 'Poppins'
+  ),
+  density: (
+    scale: -1
+  )
+));
+
+html {
+  @include mat.all-component-themes($premium-theme);
+}
+
+/* ── Google Fonts ─────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap');
+
+/* ── Design Tokens ─────────────────────────────────────────── */
+:root {
+  --clr-nude:        #F5EFE8;
+  --clr-beige-soft:  #E7D8C9;
+  --clr-beige-rose:  #D4B49E;
+  --clr-gold:        #C9A27E;
+  --clr-gold-dark:   #B88A6A;
+  --clr-white:       #FFFFFF;
+  --clr-off-white:   #F8F8F8;
+  --clr-dark:        #222222;
+  --clr-mid:         #555555;
+
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body:    'Poppins', sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+
+  --shadow-soft: 0 2px 12px rgba(34,34,34,.07);
+  --shadow-card: 0 4px 24px rgba(34,34,34,.09);
+  --shadow-hover: 0 8px 32px rgba(34,34,34,.13);
+
+  --transition-base: 300ms ease;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* ── Reset / Base ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--clr-dark);
+  background: var(--clr-white);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at top left, rgba(231, 216, 201, 0.35), transparent 34%),
+    radial-gradient(circle at bottom right, rgba(201, 162, 126, 0.12), transparent 28%);
+  z-index: -1;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--clr-dark);
+}
+
+a { text-decoration: none; color: inherit; transition: color var(--transition-base); }
+
+img { max-width: 100%; display: block; object-fit: cover; }
+
+/* ── Angular Material overrides ────────────────────────────── */
+.mat-mdc-button, .mat-mdc-raised-button,
+.mat-mdc-outlined-button, .mat-mdc-stroked-button {
+  font-family: var(--font-body) !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+  font-size: .75rem !important;
+}
+
+.mat-stepper-vertical,
+.mat-stepper-horizontal {
+  --mat-stepper-container-color: #ffffff;
+  --mat-stepper-header-selected-state-icon-background-color: #c9a27e;
+  --mat-stepper-header-done-state-icon-background-color: #b88a6a;
+}
+
+.mat-mdc-form-field {
+  --mdc-filled-text-field-container-color: #faf6f1;
+}
+
+/* ── Utility helpers ───────────────────────────────────────── */
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  font-weight: 500;
+  color: var(--clr-dark);
+  letter-spacing: .02em;
+}
+
+.section-subtitle {
+  font-family: var(--font-body);
+  font-size: .85rem;
+  color: var(--clr-mid);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin-bottom: .5rem;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: .75rem 2rem;
+  background: var(--clr-dark);
+  color: var(--clr-white);
+  font-family: var(--font-body);
+  font-size: .75rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  border: 1px solid var(--clr-dark);
+  cursor: pointer;
+  transition: background var(--transition-base), color var(--transition-base);
+  &:hover { background: transparent; color: var(--clr-dark); }
+}
+
+.btn-outline {
+  display: inline-block;
+  padding: .75rem 2rem;
+  background: transparent;
+  color: var(--clr-dark);
+  font-family: var(--font-body);
+  font-size: .75rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  border: 1px solid var(--clr-dark);
+  cursor: pointer;
+  transition: background var(--transition-base), color var(--transition-base);
+  &:hover { background: var(--clr-dark); color: var(--clr-white); }
+}
+
+.btn-gold {
+  display: inline-block;
+  padding: .75rem 2rem;
+  background: var(--clr-gold);
+  color: var(--clr-white);
+  font-family: var(--font-body);
+  font-size: .75rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: background var(--transition-base);
+  &:hover { background: var(--clr-gold-dark); }
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--clr-off-white); }
+::-webkit-scrollbar-thumb { background: var(--clr-beige-rose); border-radius: 3px; }
+
+/* ── Skeleton animation ────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position:  600px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #ece9e4 25%, #f5f0eb 50%, #ece9e4 75%);
+  background-size: 600px 100%;
+  animation: shimmer 1.6s infinite linear;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Page fade-in transition ───────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-enter { animation: fadeInUp .4s ease forwards; }
